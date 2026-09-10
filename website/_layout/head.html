@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · OpenAlex to PostgreSQL</title>
+  <meta name="description" content="{{website_descr}}">
+  <meta name="theme-color" content="#173f3c">
+  <meta property="og:title" content="{{title}} · OpenAlex to PostgreSQL">
+  <meta property="og:description" content="{{website_descr}}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/libs/site.js" defer></script>
+  {{ispage preview}}
+  <link rel="stylesheet" href="/css/preview.css">
+  <script src="/libs/preview.js" defer></script>
+  {{end}}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="OpenAlex to PostgreSQL home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>OpenAlex<span class="brand-arrow">→</span><span class="brand-light">PostgreSQL</span></span></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">＋</span></button>
+  <nav id="main-nav" aria-label="Main navigation">
+    <a href="/protocol/" {{ispage protocol}}aria-current="page"{{end}}>The protocol</a>
+    <a href="/schema/" {{ispage schema}}aria-current="page"{{end}}>The schema</a>
+    <a href="/preview/" {{ispage preview}}aria-current="page"{{end}}>Dataset preview</a>
+    <a href="/queries/" {{ispage queries}}aria-current="page"{{end}}>Research queries</a>
+    <a class="nav-source" href="https://github.com/science-as-data/openalex">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">

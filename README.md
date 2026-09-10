@@ -4,7 +4,10 @@ Notes, examples, and tools for working with [OpenAlex](https://openalex.org/) â€
 a free, open catalog of the world's scholarly research (490 M+ works: journal
 articles, books, datasets, theses; updated daily).
 
-This is a working repo for my own and collaborators' use, not a published site.
+This is a working repo for my own and collaborators' use. The
+[`website/`](website/) directory contains a Franklin.jl website presenting
+the snapshot-to-PostgreSQL protocol, schema, and science-of-science queries;
+see its [preview and build instructions](website/README.md).
 It is organized around the **two ways to access OpenAlex**, plus one
 cross-database task:
 
