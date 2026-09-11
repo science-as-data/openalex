@@ -29,6 +29,18 @@ FRANKLIN_PREPATH="" julia --project=website website/build.jl
 
 Upload the contents of `__site/` to your static host. A production build with a prefix must be served at that prefix; use `serve()` for the usual local preview. Building does not publish the website. See Franklin’s [deployment guide](https://franklinjl.org/workflow/deploy/) for hosting options. Pre-rendering and minification are disabled in accordance with the [Franklin project guidance](https://github.com/JuliaDocs/Franklin.jl).
 
+## Publish with GitHub Actions
+
+The workflow in `.github/workflows/pages.yml` builds and publishes the site at
+**https://science-as-data.github.io/openalex/** when changes to `website/` or the
+workflow are pushed to `main`. You can also run **Publish website** manually from
+the repository's **Actions** tab.
+
+In **Settings → Pages**, the publishing source must be **GitHub Actions**. The
+workflow installs Julia 1.12.6 and the committed dependencies, builds the saved
+static content, and deploys `website/__site/`. It takes the URL prefix from Pages
+configuration and requires no database credentials or API keys.
+
 ## Edit the site
 
 - `index.md` and `_layout/landing.html`: homepage and conceptual data illustration.
