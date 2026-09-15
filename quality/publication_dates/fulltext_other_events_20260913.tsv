@@ -1,0 +1,21 @@
+work_id	date	event	page	note
+W1986511612	1977	original_language_publication	1	Russian original; English translation must be dated separately.
+W1986511612	1986	copyright	1	Does not establish a publication date.
+W2981682100	2020	issue	2	Later issue year than the explicit online publication.
+W1993767868	1977-11-16/1977-11-18	conference	1	Meeting dates, not established publication dates.
+W4411071356	2025-04-07	accepted	1	Separate from April 2025 issue label.
+W2409225877	2016-05-30	accepted	2	Separate from explicit June 10 online publication.
+W3125297860	2020-11-24	accepted	1	OpenAlex date is one day later; PDF does not establish first online date.
+W4386770481	2023-07-19	accepted	1	Separate from December 31 printed publication date.
+W4248658754	2012-03-15	retrospective_online_publication	1	Digitized 1993 material; not first publication of the original issue.
+W101995579	1953-12	superseded_cover_date	1	Printed cover date is crossed out; handwritten correction is January 1, 1954.
+W4417267988	2025-05-02	received	1	Article history.
+W4417267988	2025-11-20	accepted	1	Exactly equals both frozen and live OpenAlex publication_date.
+W3012137700	2020-02-25	electronic_version_published	1	Issue year is 2019; electronic publication explicitly February 25, 2020.
+W2439052128	1994	copyright	1	Proceedings citation gives publication year 1995.
+W2259839955	1978	copyright	1	Thesis cover separately states November 1978.
+W3146023524	2010-09-27/2010-10-01	conference	1	Meeting dates do not establish exact proceedings publication date.
+W3146023524	2010	copyright	1	OpenAlex date is 2021; possible retrospective release, requiring repository-history adjudication.
+W3008361203	2020-02-07	accepted	1	OpenAlex January 1 is earlier than both acceptance and online publication.
+W3194053968	2021-08-09	accepted	1	Separate from August 17 publication.
+W4280517677	2022-04-19	accepted	1	Separate from April 30 online publication.

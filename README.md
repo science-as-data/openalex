@@ -4,12 +4,12 @@ Notes, examples, and tools for working with [OpenAlex](https://openalex.org/) �
 a free, open catalog of the world's scholarly research (490 M+ works: journal
 articles, books, datasets, theses; updated daily).
 
-This is a working repo for my own and collaborators' use. The
-[`website/`](website/) directory contains a Franklin.jl website presenting
-the snapshot-to-PostgreSQL protocol, schema, and science-of-science queries;
-see its [preview and build instructions](website/README.md).
-It is organized around the **two ways to access OpenAlex**, plus one
-cross-database task:
+This is a working repo for my own and collaborators' use. The organization’s
+[website](https://github.com/science-as-data/website) showcases this project’s
+snapshot-to-PostgreSQL protocol, schema, dataset preview, and research queries;
+see its [preview and build instructions](https://github.com/science-as-data/website/blob/main/README.md).
+It includes the **two ways to access OpenAlex**, journal matching, and
+dataset quality audits:
 
 - [`api/`](api/) — the live REST API: lookups, filtered lists, search, the topic
   taxonomy, and a CLI tool.
@@ -18,6 +18,8 @@ cross-database task:
 - [`matching/`](matching/) — matching journal names across OpenAlex and Scopus,
   to sample journals and their articles by Scopus metadata such as discipline
   (in progress).
+- [`quality/publication_dates/`](quality/publication_dates/) — stratified
+  sampling and publication-date validation for temporal citation models.
 
 ## Contents
 
@@ -38,6 +40,14 @@ cross-database task:
 ### `matching/` — OpenAlex ↔ Scopus journal matching
 
 - [matching/README.md](matching/README.md) — goal and approach (in progress)
+
+### `quality/` — dataset quality audits
+
+- [Publication-date protocol and scripts](quality/publication_dates/README.md)
+- [Initial 8,000-work audit findings](quality/publication_dates/results_20260913.md)
+- [DOI-required 8,000-work repeat](quality/publication_dates/results_doi_20260913.md)
+- [100 full-text publication-date checks](quality/publication_dates/results_fulltext_20260913.md)
+- [800 PDFs: separate online, issue and preprint dates](quality/publication_dates/results_fulltext_decades_20260914.md)
 
 ## Setup
 

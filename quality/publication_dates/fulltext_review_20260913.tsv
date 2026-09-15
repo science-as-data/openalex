@@ -1,0 +1,101 @@
+work_id	date	event	page	language	form	note
+W1986511612	-	none	1	en	translation	English translation; 1977 labels the Russian original; 1986 is copyright only. No translation publication date established.
+W2981682100	2019-10-25	online	1	en	article	Explicit online date; the issue belongs to 2020.
+W2012632528	1977-12	issue	1	en	article	Scanned header visually reads December 1977; no day given.
+W4382727047	-	none	1	en	article	Received 27 August 2022; accepted 12 June 2023; copyright 2023. No publication date identified.
+W2026671735	-	none	1	en	conference_abstract	Target English abstract follows another work; no publication date identified.
+W4315795908	2022	issue	1	en	article	Volume 1 number 3 (2022); no explicit publication month or day.
+W3041492564	-	none	1	ja	article	English abstract, Japanese body; scanned pages give no publication date identified in this review.
+W2079325968	1996	issue	2	en	article	Journal volume 8 (1996); received and revised dates excluded.
+W2410457356	1973	issue	1	ja	article	Journal citation gives 1973; Japanese body with English abstract.
+W1993767868	-	none	1	en	conference_paper	Conference held 16–18 November 1977; conference date is not established as proceedings publication date.
+W4411071356	2025-04	issue	1	id	article	Issue explicitly April 2025; online publication could differ. Received March 25; accepted April 7.
+W1991235705	-	none	1	en	article	Received for publication 1 August 1952; no publication date identified. Download stamps excluded.
+W24987276	-	none	1	ja	article	Japanese body; target begins below previous article. No publication date identified.
+W2409225877	2016-06-10	online	2	en	article	Available online 10 June 2016; accepted 30 May. Repository wrapper identifies published version.
+W4395468157	2024-04-07	published	1	en	article	Explicit publication date; received February 15 and accepted March 12 are separate.
+W2330646832	1993-08	issue	1	ja	article	Visual header: volume 59 issue 564 (1993-8); English abstract, Japanese body.
+W2074842203	1972	issue	1	de	article	Journal citation 27a (1972); German body with English abstract.
+W2791077597	2018	issue	1	pt	article	Ciência e Natura volume 40, special issue (2018); Portuguese body.
+W101995579	1954-01-01	report_cover	1	en	report	Handwritten corrected cover date January 1, 1954; printed December 1953 is struck out. Visual review.
+W4205977347	1999-11/1999-12	issue	1	en	news	Issue spans November–December 1999; no exact day.
+W3125297860	2021	issue	1	en	case_report	Journal citation 2021;1. Accepted November 24, 2020; earlier online publication not established by this PDF.
+W4386770481	2023-12-31	published_print	1	en	article	Bilingual abstract; English body. Basım Tarihi / Published Date explicitly 31 December 2023.
+W2314880603	1951-07	issue	1	ja	article	Header 昭和26年7月 converts to July 1951. Target follows another article.
+W4248658754	1993-08	issue	2	en	abstract_collection	Original issue explicitly August 1993. Wrapper online date 15 March 2012 is retrospective digitization.
+W577366554	2000	wrapper_year	1	en	article	Repository cover explicitly labels publication date 2000; version not established.
+W1984788518	2001	issue	1	en	article	Astronomy and Astrophysics volume 370 (2001); no publication day found.
+W2327522108	1986	issue	1	ja	case_report	Journal citation 19(5), 1986. Issue number alone is not converted to a month.
+W4281396869	2022	issue	1	ko	case_report	Korean body, English abstract; journal citation 2022;63(5). Issue number is not a month date.
+W4416359044	2025-11-19	online	13	en	article	Explicit online publication 19 November 2025; accepted 29 September 2025.
+W2516440932	-	none	1	ja	article	Japanese body; no publication date identified. Historical meeting and received dates excluded.
+W2023725166	1963	issue	3	en	article	Scanned running header identifies 1963; received March 25, 1963 is not publication.
+W2042589098	-	none	1	en	letter	Correspondence page; no publication date identified. Years in references do not date the letter.
+W4311724044	2022	issue	1	en	article	Magyar Rendészet 2022/3; issue number not converted to month.
+W4250205434	-	none	1	en	paratext	Guest reviewer acknowledgement list; no publication date. Retrieved page covers only part of the alphabet.
+W2362758477	2016	issue	1	en	conference_abstract	European Psychiatry 33S (2016); several abstracts on the page.
+W2060349224	2006	issue	1	en	article	Theoretical Computer Science 367 (2006); no explicit publication day identified.
+W3124821902	2021	issue	1	en	case_report	Breast Journal citation 2021;27. Received December 28, 2020; accepted January 5, 2021.
+W2218964474	1963-02	issue	3	en	article	Scanned running header explicitly February 1963, beyond the publisher wrapper and first article page.
+W2328543280	1976-01/1976-03	issue	1	en	article	Issue explicitly January–March 1976; November 18, 1975 is a manuscript date.
+W3122705615	2003	issue	1	fr	article	Cahiers du CEVIPOL numbers 68–69 (2003); French body.
+W4378907281	2023-05-31	published	1	en	article	Explicit publication date in article history.
+W2773977460	1980-02	report_cover	1	en	report	DESY 80/10 cover explicitly February 1980.
+W2132914997	2012-01	issue	1	en	article	AJNR footer explicitly January 2012; earlier online publication remains possible.
+W4417267988	2025-12-16	published	1	en	article	Received May 2, accepted November 20, published December 16, 2025. OpenAlex equals acceptance date.
+W4233079877	1980-01	issue	1	ja	branch_report	Visual header 昭和55年1月 means January 1980; branch meeting report, not research article.
+W4246048964	1964-08	issue	1	ja	abstract_collection	Visual footer explicitly August 1964; Japanese abstracts, with individual manuscript dates excluded.
+W3035252449	2020-06-15	online	11	en	article	Visual history explicitly June 15, 2020; extracted text incorrectly shows a placeholder. Rendered PDF takes precedence.
+W2010099573	1982-07	issue	1	en	article	Proceedings AMS volume 85 number 3 explicitly July 1982.
+W3012137700	2019	issue	1	sr	article	Issue year 2019; separate electronic-version publication February 25, 2020. Serbian body with English abstract.
+W2059624560	2007	issue	1	en	article	Scanned header J. Korean Math. Soc. 44 (2007); received August 10, 2005 excluded.
+W2032476175	1953-08-29	issue	1	en	news	Nature issue header explicitly August 29, 1953.
+W2439052128	1995	issue	1	en	conference_paper	Proceedings citation specifies 1995; conference and copyright label 1994 are separate.
+W1508889367	2014-05-22	online	2	en	article	Explicitly published online May 22, 2014; publisher wrapper omitted this detail.
+W3208629229	2021	issue	1	en	article	Acta Polytechnica 61(2), 2021; no publication day identified.
+W2330616940	1993-08	issue	1	ja	article	Header explicitly August 1993; received December 14, 1992. Japanese body.
+W3135822353	2021	issue	2	en	conference_paper	IOP Conference Series citation 2021; no publication day identified.
+W2606871578	1986	issue	1	ja	article	Journal citation volume 50 number 8 (1986); issue number not converted to month.
+W2605705633	1999	issue	1	ja	article	Journal citation volume 63 number 6 (1999); issue number not converted to month.
+W3010850932	2020	issue	1	en	article	BJPsych Open 2020; received November 26, 2019 and accepted February 14, 2020 excluded.
+W2023982730	1968-09	issue	2	en	article	Scanned article header explicitly September 1968; received May 17, 1968 excluded.
+W1917224269	1995	issue	1	en	article	European Respiratory Journal 1995;8; acceptance after revision March 26, 1995 excluded.
+W3006609042	-	none	1	en	book_review	Scanned book notice; 1976 dates the reviewed book, not this review. No review publication date identified.
+W2222674581	1950	issue	2	en	article	Running header gives 1950; received August 12, 1949. Adjacent articles share first and last pages.
+W2066471981	-	none	1	en	manuscript	NASA-hosted manuscript; July 66 labels the reproduction-price form, not publication. No publication date established.
+W4376127811	-	none	1	en	article_in_press	Article-in-press issue placeholder; accepted May 1, 2023 and copyright 2023 do not establish publication date.
+W2259839955	1978-11	thesis_cover	1	en	thesis	UBC doctoral thesis cover November 1978; OpenAlex labels the work article and dates it 2010.
+W4244059736	-	none	1	en	conference_paper	Copyright 1979 and encoded identifier do not establish a labeled publication date.
+W2033964446	1993	issue	1	en	conference_abstract	Visual inspection confirms target abstract among others; footer citation dates supplement to 1993.
+W4413264384	2025	issue	1	en	article	Citation gives 2025;3(4); no publication day identified.
+W2916707964	1970	issue	1	en	article	European Journal of Biochemistry 12 (1970); received/revised 1969 dates excluded.
+W4249317819	1968	issue	2	ja	article	Journal running header 1968; received March 25, 1968 is a separate event. Japanese body.
+W4251261965	1977	issue	1	ja	article	Journal citation 1977 number 1; received August 7, 1976 excluded. Japanese body.
+W2413652018	1991	issue	1	en	article	Biochemical Journal (1991) volume 273; accepted September 21, 1990 excluded.
+W2115128734	2003	issue	1	en	article	Journal citation 2003;33(9); accepted August 3, 2003 excluded.
+W2265617993	2016-02-15	published	1	en	review_article	Explicitly published February 15, 2016; accepted January 28.
+W2040451366	1968-07	issue	3	en	article	Running header explicitly July 1968; received April 23, 1968 excluded.
+W4391071555	2024	issue	1	en	article_in_press	Lancet Microbe 2024; Published Online label has no date in retrieved PDF.
+W2278500386	-	none	1	en	article	No publication date identified; 2023 download watermark excluded.
+W4246708955	1970-02-16	issue	1	en	erratum	Issue masthead explicitly February 16, 1970; record is an erratum to a 1969 article.
+W3146023524	-	none	1	en	conference_paper	Proceedings footer has conference September 27–October 1, 2010 and copyright 2010; no labeled publication date.
+W2411191225	2016	issue	1	en	conference_paper	Proceedings volume XLI-B3 (2016); July congress dates not taken as publication dates.
+W2525624306	2016-11	issue	1	en	article	Microbiology Australia footer explicitly November 2016.
+W3008361203	2020-02-18	online	1	en	article	Published online February 18, 2020; accepted February 7. Both wrapper and article repeat the history.
+W3194053968	2021-08-17	published	1	en	article	Explicitly published August 17, 2021; accepted August 9.
+W3209092078	2021-10	issue	1	en	article	Journal header explicitly October 2021; no exact publication day.
+W2329436567	1990-06-20	issue	2	ja	article	Footer 平成2年6月20日 means June 20, 1990; manuscript received/accepted in 1989.
+W4280517677	2022-04-30	online	1	en	article	Available online April 30, 2022; accepted April 19.
+W2056311705	1959-08-15	issue	1	en	letter	Nature issue header explicitly August 15, 1959; target shares page with adjacent letters.
+W2075284665	2005-03	issue	1	en	article	OpenAlex archived journal PDF explicitly March 2005. Earlier public-link fallback was a preprint and is excluded from final evidence.
+W3105924160	2020-11-18	online	8	en	article	Visual history explicitly November 18, 2020; this line is absent from extracted PDF text.
+W2755039891	2018-10-23	published	1	en	article	OpenAlex archived journal PDF explicitly published October 23, 2018. Earlier public-link preprint is excluded from final evidence.
+W2239504681	2016-01-12	published	1	en	article	Explicitly published January 12, 2016; accepted December 2, 2015.
+W2797199694	-	none	1	en	letter	Letter refers to October 1970 issue; that is not this letter's publication date. Download stamp excluded.
+W2036094847	1961	issue	1	en	article	Running header 1961; received September 5, 1960 excluded.
+W2293045034	1970	issue	1	sl	article	Musicological Annual VI, Ljubljana 1970; Slovenian body.
+W2903142156	2018	issue	2	en	article	Romanian Neurosurgery running citation (2018); issue 2 not converted to month.
+W1943353497	-	none	1	en	conference_abstract	Target Tu2008 spans two abstract pages; no publication date identified.
+W2030843991	2006-02/2006-03	issue	1	en	article	Footer explicitly February/March 2006; interval retained.
+W4235912280	1952-09-20	issue	1	en	news	Nature issue masthead September 20, 1952; announcement event dates excluded.
+W2067981471	1951-01-06	issue	1	en	letter	Nature issue masthead January 6, 1951; target letter shares page with neighboring works.

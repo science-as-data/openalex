@@ -1,0 +1,18 @@
+{
+  "W2336407127": {
+    "pdf_sha256": "41cf5f09239df5e01cf8bc2a492555bfac6e157001789ff5b4a5b3f924ca9413",
+    "reason": "Archived PDF is an access-block/CAPTCHA message, not the article."
+  },
+  "W1976113694": {
+    "pdf_sha256": "ba851a0486e52a29eaa21a929af01297f27fd8a7b4884cc87065b15135732069",
+    "reason": "Archived Cell PDF is ttx-1 specifies thermosensory neuron fate, a different article."
+  },
+  "W1967660850": {
+    "pdf_sha256": "23cd51a01df4a54853593fe73b20e29acb7f6ccb4773cd38bd14ace3a9579dfe",
+    "reason": "Archived PDF is a one-page supplementary sequencing/alignment figure, not article full text."
+  },
+  "W2734147720": {
+    "pdf_sha256": "2e8a98962715c34e1ac752e1112fc113b846e51b3e2ec1827443ade72836a091",
+    "reason": "Archived PDF is a 1992 British Journal of General Practice review, not the sampled 1972 Lancet review."
+  }
+}
