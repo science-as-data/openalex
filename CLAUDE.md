@@ -148,11 +148,14 @@ are overridable via `OPENALEX_ROOT`, `OPENALEX_SNAPSHOT`, `OPENALEX_CSV`,
   zeroed `concepts.{ancestors,related_concepts,counts_by_year}`. Those four
   child tables were deliberately removed; do not re-add them. See the
   "Tables intentionally not modeled" section of `datadump/README.md`.
-- `download.sh` syncs only `s3://openalex/data/` — the bucket also has a
-  ~290 GB `legacy-data/` tree nothing here reads. Tiny lookup lists
-  (`countries`, `languages`, `licenses`, …) are shipped but not loaded.
-- `flatten.py` skips records with no `id`. Refreshes are full reloads;
-  `merged_ids/` deletions are not applied automatically.
+- `download.sh` mirrors only `s3://openalex/data/jsonl/` into
+  `snapshot/data/<entity>/` (with `--delete`, verified against
+  `manifest.json`). Since the 2026-09 release the bucket also has a parallel
+  `data/parquet/` copy and a frozen ~290 GB `legacy-data/` tree; nothing here
+  reads either. Tiny lookup lists (`countries`, `languages`, `licenses`, …)
+  are shipped but not loaded.
+- `flatten.py` skips records with no `id`. Refreshes are full re-downloads and
+  full reloads: every quarterly release rewrites all part files.
 
 ## Architecture: the api/ arm
 

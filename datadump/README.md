@@ -182,18 +182,25 @@ latest release, so an external mirror) or a re-fetch from the live API
 | `sql/01_create_schema.sql` | generated `CREATE TABLE`s |
 | `sql/02_create_indexes.sql` | generated primary keys + indexes |
 
-## Incremental updates
+## Refreshing to a newer release
 
-OpenAlex ships a new release roughly every few weeks. To refresh:
+OpenAlex now publishes a snapshot once a quarter (second Wednesday of January,
+April, July and October). Since the 2026-09 release the bucket holds two
+complete copies, `data/jsonl/` and `data/parquet/`, each with a single
+`manifest.json` that is written last (present = release complete). The old
+`data/<entity>/` layout and its per-entity `manifest` files are gone, and
+`merged_ids/` survives only in the frozen `legacy-data/` tree.
 
-1. Re-run `./download.sh` — `aws s3 sync` pulls only new/changed `part_*.gz`
-   files and new `updated_date=` partitions.
-2. The snapshot also publishes `data/merged_ids/` (entities merged away since
-   the last release) — deletions to apply by hand; the current tooling does a
-   full reload rather than a diff/merge.
+Every release rewrites all part files, so a refresh is a full re-download and a
+full reload, not a diff:
 
-For now the simplest correct refresh is a full `./load.sh` against the
-re-synced snapshot.
+1. `./download.sh` mirrors `data/jsonl/` into `snapshot/data/` with `--delete`
+   and checks every file against `manifest.json`. This overwrites the previous
+   release in place; to keep it until the new one is verified, download with
+   `OPENALEX_SNAPSHOT` pointing at a fresh directory and swap afterwards.
+2. `sudo -u postgres ./smoke_test.sh` — confirms the current schema still loads
+   the new records.
+3. `./run_all.sh --from db --yes` — drops and reloads every `openalex.*` table.
 
 ## Links
 

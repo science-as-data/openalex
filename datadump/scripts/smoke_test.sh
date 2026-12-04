@@ -4,7 +4,7 @@
 # Pulls one real part file per entity straight from S3 over HTTPS, runs the
 # whole flatten -> schema -> COPY -> index pipeline into a throwaway database,
 # prints row counts, and drops it. Run this after editing oa_schema.py to catch
-# column / type mismatches before committing to the ~712 GB real load.
+# column / type mismatches before committing to the multi-day real load.
 #
 #   ./smoke_test.sh            # uses `psql` (peer auth: run as the postgres user)
 #   PSQL='psql -U simone -h localhost' ./smoke_test.sh
@@ -21,13 +21,17 @@ ENTITIES=$(python3 -c 'import oa_schema; print(*oa_schema.ENTITIES)')
 BASE="https://openalex.s3.amazonaws.com"
 
 echo ">>> fetching one part file per entity from S3"
+curl -s "$BASE/data/jsonl/manifest.json" -o "$TMP/manifest.json"
 for e in $ENTITIES; do
-    url=$(curl -s "$BASE/data/$e/manifest" \
-        | python3 -c "import sys,json;print(json.load(sys.stdin)['entries'][0]['url'].replace('s3://openalex/','$BASE/'))")
+    url=$(python3 -c "
+import sys, json
+m = json.load(open(sys.argv[1]))
+files = next(x['files'] for x in m['entities'] if x['entity'] == sys.argv[2])
+print(files[0]['url'].replace('s3://openalex/', sys.argv[3] + '/'))" "$TMP/manifest.json" "$e" "$BASE")
     d="$SNAP/data/$e/updated_date=smoke"
     mkdir -p "$d"
-    curl -s "$url" -o "$d/part_000.gz"
-    printf '  %-14s %s\n' "$e" "$(du -h "$d/part_000.gz" | cut -f1)"
+    curl -s "$url" -o "$d/part_0000.gz"
+    printf '  %-14s %s\n' "$e" "$(du -h "$d/part_0000.gz" | cut -f1)"
 done
 
 echo ">>> flattening"

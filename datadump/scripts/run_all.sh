@@ -89,9 +89,9 @@ fi
 
 # ---------------------------------------------------------------------------
 if run_phase download && [[ $SKIP_DOWNLOAD -eq 0 ]]; then
-step "Phase 1 - download the snapshot (~712 GB compressed)"
+step "Phase 1 - download the snapshot (~756 GB compressed)"
 if [[ $ASSUME_YES -eq 0 ]]; then
-    read -r -p "This downloads ~712 GB to $OPENALEX_SNAPSHOT. Continue? [y/N] " ans
+    read -r -p "This downloads ~756 GB to $OPENALEX_SNAPSHOT. Continue? [y/N] " ans
     [[ "$ans" == [yY]* ]] || { echo "aborted."; exit 1; }
 fi
 "$SCRIPTS/download.sh"

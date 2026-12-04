@@ -1,0 +1,804 @@
+\section{Domains}\label{ent:domains}
+\needspace{9\baselineskip}
+\subsection{\texttt{domains}}\label{tab:domains}
+Top level of the four-level topic hierarchy. \emph{Grain: one row per domain.}
+\tablemeta{$\approx$4 rows \enskip\textperiodcentered\enskip 64.0\,kB \enskip\textperiodcentered\enskip PK: \texttt{id}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Domain ID, e.g.\ \texttt{https://openalex.org/domains/1}. Primary key. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred human-readable name of the domain. \\
+\texttt{description} & \texttt{text} & 0 & Short free-text description. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of works associated with the domain. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations received by the works associated with the domain. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\section{Fields}\label{ent:fields}
+\needspace{9\baselineskip}
+\subsection{\texttt{fields}}\label{tab:fields}
+Second level of the topic hierarchy (Scopus ASJC-derived fields). \emph{Grain: one row per field.}
+\tablemeta{$\approx$26 rows \enskip\textperiodcentered\enskip 80.0\,kB \enskip\textperiodcentered\enskip PK: \texttt{id} \enskip\textperiodcentered\enskip Indexed: \texttt{domain\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Field ID, e.g.\ \texttt{https://openalex.org/fields/17}. The numeric part equals the two-digit ASJC field code. Primary key. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred human-readable name of the field. \\
+\texttt{description} & \texttt{text} & 0 & Short free-text description. \\
+\texttt{domain\_\allowbreak{}id} & \texttt{text} & 0 & Parent domain. $\rightarrow$\,\hyperref[tab:domains]{\texttt{domains}} \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of works associated with the field. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations received by the works associated with the field. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\section{Subfields}\label{ent:subfields}
+\needspace{9\baselineskip}
+\subsection{\texttt{subfields}}\label{tab:subfields}
+Third level of the topic hierarchy (ASJC-derived subfields). \emph{Grain: one row per subfield.}
+\tablemeta{$\approx$252 rows \enskip\textperiodcentered\enskip 152\,kB \enskip\textperiodcentered\enskip PK: \texttt{id} \enskip\textperiodcentered\enskip Indexed: \texttt{field\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Subfield ID, e.g.\ \texttt{https://openalex.org/subfields/1702}. The numeric part equals the four-digit ASJC code. Primary key. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred human-readable name of the subfield. \\
+\texttt{description} & \texttt{text} & 0 & Short free-text description. \\
+\texttt{field\_\allowbreak{}id} & \texttt{text} & 0 & Parent field. $\rightarrow$\,\hyperref[tab:fields]{\texttt{fields}} \\
+\texttt{domain\_\allowbreak{}id} & \texttt{text} & 0 & Grandparent domain (denormalised). $\rightarrow$\,\hyperref[tab:domains]{\texttt{domains}} \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of works associated with the subfield. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations received by the works associated with the subfield. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\section{Topics}\label{ent:topics}
+\needspace{9\baselineskip}
+\subsection{\texttt{topics}}\label{tab:topics}
+Leaf level of the topic hierarchy; works are classified into topics by an OpenAlex model. \emph{Grain: one row per topic.}
+\tablemeta{$\approx$4.5\,k rows \enskip\textperiodcentered\enskip 5.0\,MB \enskip\textperiodcentered\enskip PK: \texttt{id} \enskip\textperiodcentered\enskip Indexed: \texttt{subfield\_\allowbreak{}id}, \texttt{field\_\allowbreak{}id}, \texttt{domain\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Topic ID, e.g.\ \texttt{https://openalex.org/T10017}. Primary key. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred human-readable name of the topic. \\
+\texttt{description} & \texttt{text} & 0 & Machine-generated description of the topic. \\
+\texttt{keywords} & \texttt{jsonb} & 0 & JSON array of strings: keywords that characterise the topic. \\
+\texttt{subfield\_\allowbreak{}id} & \texttt{text} & 0 & Parent subfield. $\rightarrow$\,\hyperref[tab:subfields]{\texttt{subfields}} \\
+\texttt{subfield\_\allowbreak{}display\_\allowbreak{}name} & \texttt{text} & 0 & Name of the parent subfield (denormalised). \\
+\texttt{field\_\allowbreak{}id} & \texttt{text} & 0 & Parent field (denormalised). $\rightarrow$\,\hyperref[tab:fields]{\texttt{fields}} \\
+\texttt{field\_\allowbreak{}display\_\allowbreak{}name} & \texttt{text} & 0 & Name of the parent field (denormalised). \\
+\texttt{domain\_\allowbreak{}id} & \texttt{text} & 0 & Parent domain (denormalised). $\rightarrow$\,\hyperref[tab:domains]{\texttt{domains}} \\
+\texttt{domain\_\allowbreak{}display\_\allowbreak{}name} & \texttt{text} & 0 & Name of the parent domain (denormalised).\newline{\color{valgray}\textit{Values:} \texttt{Physical Sciences}, \texttt{Social Sciences}, \texttt{Health Sciences}, \texttt{Life Sciences}} \\
+\texttt{wikipedia\_\allowbreak{}id} & \texttt{text} & 0 & Wikipedia URL describing the topic (from \texttt{ids.wikipedia}). \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of works associated with the topic. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations received by the works associated with the topic. \\
+\texttt{works\_\allowbreak{}api\_\allowbreak{}url} & \texttt{text} & 0 & Convenience URL of the API query listing the topic's works. Not data. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\section{Keywords}\label{ent:keywords}
+\needspace{9\baselineskip}
+\subsection{\texttt{keywords}}\label{tab:keywords}
+Short phrases assigned to works, derived from topics and text. \emph{Grain: one row per keyword.}
+\tablemeta{$\approx$65.0\,k rows \enskip\textperiodcentered\enskip 12.5\,MB \enskip\textperiodcentered\enskip PK: \texttt{id}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Keyword ID: a slug URL, e.g.\ \texttt{https://openalex.org/keywords/td-scdma}. Primary key. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred human-readable name of the keyword. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of works associated with the keyword. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations received by the works associated with the keyword. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\section{Concepts}\label{ent:concepts}
+\needspace{9\baselineskip}
+\subsection{\texttt{concepts}}\label{tab:concepts}
+Legacy Wikidata-based concept tagging (deprecated in favour of topics but still populated on works). \emph{Grain: one row per concept.}
+\tablemeta{$\approx$65.0\,k rows \enskip\textperiodcentered\enskip 28.0\,MB \enskip\textperiodcentered\enskip PK: \texttt{id}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Concept ID, e.g.\ \texttt{https://openalex.org/C41008148}. Primary key. \\
+\texttt{wikidata} & \texttt{text} & 0 & Wikidata URL of the concept (concepts are Wikidata entities). \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred human-readable name of the concept. \\
+\texttt{level} & \texttt{integer} & 0 & Depth in the concept tree: 0 = 19 root disciplines, 5 = most specific.\newline{\color{valgray}\textit{Values:} \texttt{3}, \texttt{2}, \texttt{4}, \texttt{5}, \texttt{1}, \texttt{0}} \\
+\texttt{description} & \texttt{text} & 18 & Short free-text description. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of works associated with the concept. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations received by the works associated with the concept. \\
+\texttt{image\_\allowbreak{}url} & \texttt{text} & 45 & URL of a logo or image (usually Wikimedia Commons). \\
+\texttt{image\_\allowbreak{}thumbnail\_\allowbreak{}url} & \texttt{text} & 45 & URL of a thumbnail version of \texttt{image\_url}. \\
+\texttt{works\_\allowbreak{}api\_\allowbreak{}url} & \texttt{text} & 0 & Convenience URL of the API query listing the concept's works. Not data. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{concepts\_\allowbreak{}ids}}\label{tab:concepts_ids}
+External identifiers of concepts. \emph{Grain: one row per concept.}
+\tablemeta{$\approx$65.0\,k rows \enskip\textperiodcentered\enskip 15.1\,MB \enskip\textperiodcentered\enskip PK: \texttt{concept\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{concept\_\allowbreak{}id} & \texttt{text} & 0 & Concept this row describes. $\rightarrow$\,\hyperref[tab:concepts]{\texttt{concepts}} \\
+\texttt{openalex} & \texttt{text} & 0 & OpenAlex ID again, as it appears in the \texttt{ids} object (duplicates the parent key). \\
+\texttt{wikidata} & \texttt{text} & 0 & Wikidata URL (\texttt{https://www.wikidata.org/wiki/Q\ldots}). \\
+\texttt{wikipedia} & \texttt{text} & 0 & English Wikipedia URL. \\
+\texttt{umls\_\allowbreak{}aui} & \texttt{jsonb} & 100 & JSON array of UMLS atom unique identifiers (biomedical concepts only). \\
+\texttt{umls\_\allowbreak{}cui} & \texttt{jsonb} & 100 & JSON array of UMLS concept unique identifiers (biomedical concepts only). \\
+\texttt{mag} & \texttt{bigint} & 100 & Microsoft Academic Graph ID (legacy; present only for records inherited from MAG, pre-2022). \\
+\end{vartable}
+
+\section{Institutions}\label{ent:institutions}
+\needspace{9\baselineskip}
+\subsection{\texttt{institutions}}\label{tab:institutions}
+Organisations that authors are affiliated with (ROR-based). \emph{Grain: one row per institution.}
+\tablemeta{$\approx$122\,k rows \enskip\textperiodcentered\enskip 72.5\,MB \enskip\textperiodcentered\enskip PK: \texttt{id} \enskip\textperiodcentered\enskip Indexed: \texttt{ror}, \texttt{country\_\allowbreak{}code}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Institution ID, e.g.\ \texttt{https://openalex.org/I136199984}. Primary key. \\
+\texttt{ror} & \texttt{text} & $<$1 & ROR ID URL; the canonical external key for institutions. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred human-readable name of the institution. \\
+\texttt{country\_\allowbreak{}code} & \texttt{text} & 6 & ISO 3166-1 alpha-2 country code. \\
+\texttt{type} & \texttt{text} & $<$1 & Organisation type, following the ROR vocabulary.\newline{\color{valgray}\textit{Values:} \texttt{company}, \texttt{education}, \texttt{nonprofit}, \texttt{healthcare}, \texttt{facility}, \texttt{other}, \texttt{government}, \texttt{archive}, \texttt{funder}} \\
+\texttt{type\_\allowbreak{}id} & \texttt{text} & $<$1 & \texttt{type} as an OpenAlex URL (\texttt{https://openalex.org/institution-types/\ldots}). \\
+\texttt{lineage} & \texttt{jsonb} & 0 & JSON array of institution IDs from the institution itself up through its parents (e.g.\ a lab, its university, the university system). \\
+\texttt{is\_\allowbreak{}super\_\allowbreak{}system} & \texttt{boolean} & 0 & True for umbrella systems (e.g.\ a state university system) that sit above many institutions. \\
+\texttt{homepage\_\allowbreak{}url} & \texttt{text} & 2 & Official web site. \\
+\texttt{image\_\allowbreak{}url} & \texttt{text} & 91 & URL of a logo or image (usually Wikimedia Commons). \\
+\texttt{image\_\allowbreak{}thumbnail\_\allowbreak{}url} & \texttt{text} & 91 & URL of a thumbnail version of \texttt{image\_url}. \\
+\texttt{display\_\allowbreak{}name\_\allowbreak{}acronyms} & \texttt{jsonb} & 0 & JSON array of acronyms (e.g.\ \texttt{[\"MIT\"]}). \\
+\texttt{display\_\allowbreak{}name\_\allowbreak{}alternatives} & \texttt{jsonb} & 0 & JSON array of other names, incl.\ other languages. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of works associated with the institution. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations received by the works associated with the institution. \\
+\texttt{mean\_\allowbreak{}citedness\_\allowbreak{}2yr} & \texttt{real} & 0 & Two-year mean citedness (from \texttt{summary\_stats}): citations received in the last year by works published in the two preceding years, per work; an impact-factor analogue. \\
+\texttt{h\_\allowbreak{}index} & \texttt{integer} & 0 & $h$-index (from \texttt{summary\_stats}): largest $h$ such that $h$ works have $\ge h$ citations each. \\
+\texttt{i10\_\allowbreak{}index} & \texttt{integer} & 0 & i10-index (from \texttt{summary\_stats}): number of works with $\ge 10$ citations. \\
+\texttt{status} & \texttt{text} & 0 & ROR lifecycle status.\newline{\color{valgray}\textit{Values:} \texttt{active}, \texttt{inactive}, \texttt{withdrawn}} \\
+\texttt{works\_\allowbreak{}api\_\allowbreak{}url} & \texttt{text} & 0 & Convenience URL of the API query listing the institution's works. Not data. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{institutions\_\allowbreak{}ids}}\label{tab:institutions_ids}
+External identifiers of institutions. \emph{Grain: one row per institution.}
+\tablemeta{$\approx$122\,k rows \enskip\textperiodcentered\enskip 26.0\,MB \enskip\textperiodcentered\enskip PK: \texttt{institution\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{institution\_\allowbreak{}id} & \texttt{text} & 0 & Institution this row describes. $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\texttt{openalex} & \texttt{text} & 0 & OpenAlex ID again, as it appears in the \texttt{ids} object (duplicates the parent key). \\
+\texttt{ror} & \texttt{text} & $<$1 & Research Organization Registry ID, as URL (\texttt{https://ror.org/\ldots}). \\
+\texttt{grid} & \texttt{text} & 15 & GRID ID (legacy registry superseded by ROR). \\
+\texttt{wikipedia} & \texttt{text} & 67 & English Wikipedia URL. \\
+\texttt{wikidata} & \texttt{text} & 82 & Wikidata URL (\texttt{https://www.wikidata.org/wiki/Q\ldots}). \\
+\texttt{mag} & \texttt{bigint} & 100 & Microsoft Academic Graph ID (legacy; present only for records inherited from MAG, pre-2022). \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{institutions\_\allowbreak{}geo}}\label{tab:institutions_geo}
+Location of each institution. \emph{Grain: one row per institution.}
+\tablemeta{$\approx$122\,k rows \enskip\textperiodcentered\enskip 19.4\,MB \enskip\textperiodcentered\enskip PK: \texttt{institution\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{institution\_\allowbreak{}id} & \texttt{text} & 0 & Institution this row describes. $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\texttt{city} & \texttt{text} & 0 & City name. \\
+\texttt{geonames\_\allowbreak{}city\_\allowbreak{}id} & \texttt{text} & 6 & GeoNames ID of the city. \\
+\texttt{region} & \texttt{text} & 58 & State/province/region, where known. \\
+\texttt{country\_\allowbreak{}code} & \texttt{text} & 6 & ISO 3166-1 alpha-2 country code. \\
+\texttt{country} & \texttt{text} & 0 & Country name. \\
+\texttt{latitude} & \texttt{real} & 0 & Latitude in decimal degrees (WGS84). \\
+\texttt{longitude} & \texttt{real} & 0 & Longitude in decimal degrees (WGS84). \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{institutions\_\allowbreak{}associated\_\allowbreak{}institutions}}\label{tab:institutions_associated_institutions}
+Directed links between related institutions. \emph{Grain: one row per (institution, associated institution).}
+\tablemeta{$\approx$64.7\,k rows \enskip\textperiodcentered\enskip 8.8\,MB \enskip\textperiodcentered\enskip Indexed: \texttt{institution\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{institution\_\allowbreak{}id} & \texttt{text} & 0 & Institution the relationship starts from. $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\texttt{associated\_\allowbreak{}institution\_\allowbreak{}id} & \texttt{text} & 0 & Related institution. $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\texttt{relationship} & \texttt{text} & 0 & How the associated institution relates to \texttt{institution\_id} (ROR relationship type; \texttt{parent} means the associated one is the parent).\newline{\color{valgray}\textit{Values:} \texttt{parent}, \texttt{child}, \texttt{related}, \texttt{successor}, \texttt{predecessor}} \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{institutions\_\allowbreak{}counts\_\allowbreak{}by\_\allowbreak{}year}}\label{tab:institutions_counts_by_year}
+Yearly output and citations of institutions. \emph{Grain: one row per (institution, year).}
+\tablemeta{$\approx$1.3\,m rows \enskip\textperiodcentered\enskip 172\,MB \enskip\textperiodcentered\enskip PK: \texttt{institution\_\allowbreak{}id, year}}
+
+\begin{vartable}
+\texttt{institution\_\allowbreak{}id} & \texttt{text} & 0 & Institution. $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\texttt{year} & \texttt{integer} & 0 & Calendar year. The \texttt{counts\_by\_year} arrays cover roughly the last decade only, so this is not a full history. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works published in \texttt{year}. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Citations received in \texttt{year} (by works of any year). \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{institutions\_\allowbreak{}roles}}\label{tab:institutions_roles}
+The same organisation in its other OpenAlex roles (funder, publisher). \emph{Grain: one row per (institution, role).}
+\tablemeta{$\approx$140\,k rows \enskip\textperiodcentered\enskip 22.9\,MB \enskip\textperiodcentered\enskip Indexed: \texttt{institution\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{institution\_\allowbreak{}id} & \texttt{text} & 0 & Institution. $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\texttt{role} & \texttt{text} & 0 & Role of the organisation in this row.\newline{\color{valgray}\textit{Values:} \texttt{institution}, \texttt{funder}, \texttt{publisher}} \\
+\texttt{role\_\allowbreak{}id} & \texttt{text} & 0 & OpenAlex ID of the organisation in that role (an \texttt{I}, \texttt{F} or \texttt{P} ID). Join to the matching entity table. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works associated with the organisation in that role. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{institutions\_\allowbreak{}repositories}}\label{tab:institutions_repositories}
+Repositories (sources) hosted by an institution. \emph{Grain: one row per (institution, repository).}
+\tablemeta{$\approx$2.6\,k rows \enskip\textperiodcentered\enskip 576\,kB \enskip\textperiodcentered\enskip Indexed: \texttt{institution\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{institution\_\allowbreak{}id} & \texttt{text} & 0 & Hosting institution. $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\texttt{repository\_\allowbreak{}id} & \texttt{text} & 0 & Source ID of the repository (join to \texttt{sources.id}). $\rightarrow$\,\hyperref[tab:sources]{\texttt{sources}} \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Repository name. \\
+\end{vartable}
+
+\section{Sources}\label{ent:sources}
+\needspace{9\baselineskip}
+\subsection{\texttt{sources}}\label{tab:sources}
+Where works are hosted: journals, repositories, conferences, book series, e-book platforms. \emph{Grain: one row per source.}
+\tablemeta{$\approx$281\,k rows \enskip\textperiodcentered\enskip 126\,MB \enskip\textperiodcentered\enskip PK: \texttt{id} \enskip\textperiodcentered\enskip Indexed: \texttt{issn\_\allowbreak{}l}, \texttt{host\_\allowbreak{}organization}, \texttt{type}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Source ID, e.g.\ \texttt{https://openalex.org/S137773608}. Primary key. \\
+\texttt{issn\_\allowbreak{}l} & \texttt{text} & 42 & Linking ISSN: the canonical ISSN grouping all media versions of a serial. Best single key for matching to other databases. \\
+\texttt{issn} & \texttt{jsonb} & 0 & JSON array of all ISSNs (print, electronic) of the source. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred human-readable name of the source. \\
+\texttt{host\_\allowbreak{}organization} & \texttt{text} & 74 & OpenAlex ID of the hosting organisation: a publisher (\texttt{P\ldots}) for journals, an institution (\texttt{I\ldots}) for repositories. \\
+\texttt{host\_\allowbreak{}organization\_\allowbreak{}name} & \texttt{text} & 74 & Name of the host organisation (denormalised). \\
+\texttt{host\_\allowbreak{}organization\_\allowbreak{}lineage} & \texttt{jsonb} & 0 & JSON array of the host organisation's ID and its parent publishers. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of works hosted by the source. \\
+\texttt{oa\_\allowbreak{}works\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of those works that are open access. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations received by the works associated with the source. \\
+\texttt{mean\_\allowbreak{}citedness\_\allowbreak{}2yr} & \texttt{real} & 0 & Two-year mean citedness (from \texttt{summary\_stats}): citations received in the last year by works published in the two preceding years, per work; an impact-factor analogue. \\
+\texttt{h\_\allowbreak{}index} & \texttt{integer} & 0 & $h$-index (from \texttt{summary\_stats}): largest $h$ such that $h$ works have $\ge h$ citations each. \\
+\texttt{i10\_\allowbreak{}index} & \texttt{integer} & 0 & i10-index (from \texttt{summary\_stats}): number of works with $\ge 10$ citations. \\
+\texttt{is\_\allowbreak{}oa} & \texttt{boolean} & 0 & True if the source is fully open access (all content free to read). \\
+\texttt{is\_\allowbreak{}in\_\allowbreak{}doaj} & \texttt{boolean} & 0 & True if listed in the Directory of Open Access Journals. \\
+\texttt{is\_\allowbreak{}in\_\allowbreak{}scielo} & \texttt{boolean} & 0 & True if indexed in SciELO. \\
+\texttt{is\_\allowbreak{}core} & \texttt{boolean} & 0 & True if the source is in CWTS's list of \emph{core} sources (international, peer-reviewed, citing and cited in the scholarly literature). \\
+\texttt{is\_\allowbreak{}ojs} & \texttt{boolean} & 0 & True if the journal runs on Open Journal Systems. \\
+\texttt{is\_\allowbreak{}high\_\allowbreak{}oa\_\allowbreak{}rate} & \texttt{boolean} & 0 & True if a high share of the source's works are OA even though the source is not flagged fully OA. \\
+\texttt{oa\_\allowbreak{}flip\_\allowbreak{}year} & \texttt{integer} & 86 & Year the source flipped to open access, if detected. \\
+\texttt{type} & \texttt{text} & 0 & Kind of source.\newline{\color{valgray}\textit{Values:} \texttt{journal}, \texttt{ebook platform}, \texttt{conference}, \texttt{repository}, \texttt{book series}, \texttt{other}, \ldots} \\
+\texttt{apc\_\allowbreak{}usd} & \texttt{integer} & 96 & Article processing charge in US dollars, where known. \\
+\texttt{country\_\allowbreak{}code} & \texttt{text} & 59 & Country of the source/publisher. \\
+\texttt{homepage\_\allowbreak{}url} & \texttt{text} & 73 & Official web site. \\
+\texttt{first\_\allowbreak{}publication\_\allowbreak{}year} & \texttt{integer} & 7 & Earliest \texttt{publication\_year} among the source's works. \\
+\texttt{last\_\allowbreak{}publication\_\allowbreak{}year} & \texttt{integer} & 7 & Latest \texttt{publication\_year} among the source's works. \\
+\texttt{alternate\_\allowbreak{}titles} & \texttt{jsonb} & 0 & JSON array of alternative titles (abbreviations, former names, translations). \\
+\texttt{societies} & \texttt{jsonb} & 0 & JSON array of \texttt{\{url, organization\}} objects: learned societies associated with the source. \\
+\texttt{apc\_\allowbreak{}prices} & \texttt{jsonb} & 0 & JSON array of \texttt{\{price, currency\}} objects: list APCs in their original currencies. \\
+\texttt{works\_\allowbreak{}api\_\allowbreak{}url} & \texttt{text} & 0 & Convenience URL of the API query listing the source's works. Not data. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 8 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{sources\_\allowbreak{}ids}}\label{tab:sources_ids}
+External identifiers of sources. \emph{Grain: one row per source.}
+\tablemeta{$\approx$281\,k rows \enskip\textperiodcentered\enskip 53.9\,MB \enskip\textperiodcentered\enskip PK: \texttt{source\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{source\_\allowbreak{}id} & \texttt{text} & 0 & Source this row describes. $\rightarrow$\,\hyperref[tab:sources]{\texttt{sources}} \\
+\texttt{openalex} & \texttt{text} & 0 & OpenAlex ID again, as it appears in the \texttt{ids} object (duplicates the parent key). \\
+\texttt{issn\_\allowbreak{}l} & \texttt{text} & 41 & Linking ISSN (duplicates \texttt{sources.issn\_l}). \\
+\texttt{issn} & \texttt{jsonb} & 40 & JSON array of ISSNs (duplicates \texttt{sources.issn}). \\
+\texttt{mag} & \texttt{bigint} & 0 & Microsoft Academic Graph ID (legacy; present only for records inherited from MAG, pre-2022). \\
+\texttt{wikidata} & \texttt{text} & 71 & Wikidata URL (\texttt{https://www.wikidata.org/wiki/Q\ldots}). \\
+\texttt{fatcat} & \texttt{text} & 100 & Fatcat (Internet Archive) container ID. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{sources\_\allowbreak{}counts\_\allowbreak{}by\_\allowbreak{}year}}\label{tab:sources_counts_by_year}
+Yearly output and citations of sources. \emph{Grain: one row per (source, year).}
+\tablemeta{$\approx$3.7\,m rows \enskip\textperiodcentered\enskip 531\,MB \enskip\textperiodcentered\enskip PK: \texttt{source\_\allowbreak{}id, year}}
+
+\begin{vartable}
+\texttt{source\_\allowbreak{}id} & \texttt{text} & 0 & Source. $\rightarrow$\,\hyperref[tab:sources]{\texttt{sources}} \\
+\texttt{year} & \texttt{integer} & 0 & Calendar year. The \texttt{counts\_by\_year} arrays cover roughly the last decade only, so this is not a full history. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works published in \texttt{year}. \\
+\texttt{oa\_\allowbreak{}works\_\allowbreak{}count} & \texttt{bigint} & 0 & OA works published in \texttt{year}. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Citations received in \texttt{year}. \\
+\end{vartable}
+
+\section{Publishers}\label{ent:publishers}
+\needspace{9\baselineskip}
+\subsection{\texttt{publishers}}\label{tab:publishers}
+Publishing organisations, arranged in a parent/child hierarchy. \emph{Grain: one row per publisher.}
+\tablemeta{$\approx$10.7\,k rows \enskip\textperiodcentered\enskip 5.4\,MB \enskip\textperiodcentered\enskip PK: \texttt{id} \enskip\textperiodcentered\enskip Indexed: \texttt{parent\_\allowbreak{}publisher}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Publisher ID, e.g.\ \texttt{https://openalex.org/P4310320990}. Primary key. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & $<$1 & Preferred human-readable name of the publisher. \\
+\texttt{alternate\_\allowbreak{}titles} & \texttt{jsonb} & 0 & JSON array of other names the publisher is known by. \\
+\texttt{country\_\allowbreak{}codes} & \texttt{jsonb} & 0 & JSON array of ISO country codes where the publisher operates. \\
+\texttt{hierarchy\_\allowbreak{}level} & \texttt{integer} & 4 & Depth in the publisher tree: 0 = top-level parent, 1 = child, 2 = grandchild.\newline{\color{valgray}\textit{Values:} \texttt{0}, \texttt{1}, \texttt{2}} \\
+\texttt{parent\_\allowbreak{}publisher} & \texttt{text} & 97 & Immediate parent publisher. \textbf{Caveat:} stored as the Python text of an object, \texttt{\{'id': '\ldots/P\ldots', 'display\_name': '\ldots'\}}, not as a bare ID; extract with \texttt{substring(parent\_publisher from 'https://openalex.org/P[0-9]+')}. NULL for top-level publishers. \\
+\texttt{lineage} & \texttt{jsonb} & 0 & JSON array of publisher IDs from this publisher up to its top-level parent. \\
+\texttt{homepage\_\allowbreak{}url} & \texttt{text} & 42 & Official web site. \\
+\texttt{image\_\allowbreak{}url} & \texttt{text} & 72 & URL of a logo or image (usually Wikimedia Commons). \\
+\texttt{image\_\allowbreak{}thumbnail\_\allowbreak{}url} & \texttt{text} & 72 & URL of a thumbnail version of \texttt{image\_url}. \\
+\texttt{ror\_\allowbreak{}id} & \texttt{text} & 65 & ROR ID URL of the publisher. \\
+\texttt{wikidata\_\allowbreak{}id} & \texttt{text} & 16 & Wikidata URL of the publisher. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works in sources hosted by the publisher (incl.\ child publishers). \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations received by the works associated with the publisher. \\
+\texttt{mean\_\allowbreak{}citedness\_\allowbreak{}2yr} & \texttt{real} & 0 & Two-year mean citedness (from \texttt{summary\_stats}): citations received in the last year by works published in the two preceding years, per work; an impact-factor analogue. \\
+\texttt{h\_\allowbreak{}index} & \texttt{integer} & 4 & $h$-index (from \texttt{summary\_stats}): largest $h$ such that $h$ works have $\ge h$ citations each. \\
+\texttt{i10\_\allowbreak{}index} & \texttt{integer} & 0 & i10-index (from \texttt{summary\_stats}): number of works with $\ge 10$ citations. \\
+\texttt{sources\_\allowbreak{}api\_\allowbreak{}url} & \texttt{text} & 0 & Convenience API URL listing the publisher's sources. Not data. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{publishers\_\allowbreak{}ids}}\label{tab:publishers_ids}
+External identifiers of publishers. \emph{Grain: one row per publisher.}
+\tablemeta{$\approx$10.7\,k rows \enskip\textperiodcentered\enskip 2.1\,MB \enskip\textperiodcentered\enskip PK: \texttt{publisher\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{publisher\_\allowbreak{}id} & \texttt{text} & 0 & Publisher this row describes. $\rightarrow$\,\hyperref[tab:publishers]{\texttt{publishers}} \\
+\texttt{openalex} & \texttt{text} & 0 & OpenAlex ID again, as it appears in the \texttt{ids} object (duplicates the parent key). \\
+\texttt{ror} & \texttt{text} & 65 & Research Organization Registry ID, as URL (\texttt{https://ror.org/\ldots}). \\
+\texttt{wikidata} & \texttt{text} & 16 & Wikidata URL (\texttt{https://www.wikidata.org/wiki/Q\ldots}). \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{publishers\_\allowbreak{}counts\_\allowbreak{}by\_\allowbreak{}year}}\label{tab:publishers_counts_by_year}
+Yearly output and citations of publishers. \emph{Grain: one row per (publisher, year).}
+\tablemeta{$\approx$90.8\,k rows \enskip\textperiodcentered\enskip 12.9\,MB \enskip\textperiodcentered\enskip PK: \texttt{publisher\_\allowbreak{}id, year}}
+
+\begin{vartable}
+\texttt{publisher\_\allowbreak{}id} & \texttt{text} & 0 & Publisher. $\rightarrow$\,\hyperref[tab:publishers]{\texttt{publishers}} \\
+\texttt{year} & \texttt{integer} & 0 & Calendar year. The \texttt{counts\_by\_year} arrays cover roughly the last decade only, so this is not a full history. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works published in \texttt{year}. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Citations received in \texttt{year}. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{publishers\_\allowbreak{}roles}}\label{tab:publishers_roles}
+The same organisation in its other OpenAlex roles. \emph{Grain: one row per (publisher, role).}
+\tablemeta{$\approx$16.1\,k rows \enskip\textperiodcentered\enskip 2.5\,MB \enskip\textperiodcentered\enskip Indexed: \texttt{publisher\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{publisher\_\allowbreak{}id} & \texttt{text} & 0 & Publisher. $\rightarrow$\,\hyperref[tab:publishers]{\texttt{publishers}} \\
+\texttt{role} & \texttt{text} & 0 & Role of the organisation in this row.\newline{\color{valgray}\textit{Values:} \texttt{publisher}, \texttt{institution}, \texttt{funder}} \\
+\texttt{role\_\allowbreak{}id} & \texttt{text} & 0 & OpenAlex ID of the organisation in that role (an \texttt{I}, \texttt{F} or \texttt{P} ID). Join to the matching entity table. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works associated with the organisation in that role. \\
+\end{vartable}
+
+\section{Funders}\label{ent:funders}
+\needspace{9\baselineskip}
+\subsection{\texttt{funders}}\label{tab:funders}
+Organisations that fund research (Crossref Funder Registry-based). \emph{Grain: one row per funder.}
+\tablemeta{$\approx$32.4\,k rows \enskip\textperiodcentered\enskip 13.1\,MB \enskip\textperiodcentered\enskip PK: \texttt{id}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Funder ID, e.g.\ \texttt{https://openalex.org/F4320306076}. Primary key. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred human-readable name of the funder. \\
+\texttt{alternate\_\allowbreak{}titles} & \texttt{jsonb} & 0 & JSON array of other names the funder is known by. \\
+\texttt{country\_\allowbreak{}code} & \texttt{text} & $<$1 & Country of the funder. \\
+\texttt{description} & \texttt{text} & 40 & Short free-text description. \\
+\texttt{homepage\_\allowbreak{}url} & \texttt{text} & 35 & Official web site. \\
+\texttt{image\_\allowbreak{}url} & \texttt{text} & 75 & URL of a logo or image (usually Wikimedia Commons). \\
+\texttt{image\_\allowbreak{}thumbnail\_\allowbreak{}url} & \texttt{text} & 75 & URL of a thumbnail version of \texttt{image\_url}. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works that acknowledge the funder. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Citations to works that acknowledge the funder. \\
+\texttt{awards\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of awards (\texttt{awards} rows) attributed to the funder. \\
+\texttt{mean\_\allowbreak{}citedness\_\allowbreak{}2yr} & \texttt{real} & 0 & Two-year mean citedness (from \texttt{summary\_stats}): citations received in the last year by works published in the two preceding years, per work; an impact-factor analogue. \\
+\texttt{h\_\allowbreak{}index} & \texttt{integer} & 5 & $h$-index (from \texttt{summary\_stats}): largest $h$ such that $h$ works have $\ge h$ citations each. \\
+\texttt{i10\_\allowbreak{}index} & \texttt{integer} & 0 & i10-index (from \texttt{summary\_stats}): number of works with $\ge 10$ citations. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{funders\_\allowbreak{}ids}}\label{tab:funders_ids}
+External identifiers of funders. \emph{Grain: one row per funder.}
+\tablemeta{$\approx$32.4\,k rows \enskip\textperiodcentered\enskip 7.2\,MB \enskip\textperiodcentered\enskip PK: \texttt{funder\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{funder\_\allowbreak{}id} & \texttt{text} & 0 & Funder this row describes. $\rightarrow$\,\hyperref[tab:funders]{\texttt{funders}} \\
+\texttt{openalex} & \texttt{text} & 0 & OpenAlex ID again, as it appears in the \texttt{ids} object (duplicates the parent key). \\
+\texttt{ror} & \texttt{text} & 45 & Research Organization Registry ID, as URL (\texttt{https://ror.org/\ldots}). \\
+\texttt{wikidata} & \texttt{text} & 36 & Wikidata URL (\texttt{https://www.wikidata.org/wiki/Q\ldots}). \\
+\texttt{crossref} & \texttt{text} & 0 & Crossref Funder Registry ID (numeric part of the funder DOI). \\
+\texttt{doi} & \texttt{text} & 0 & Funder Registry DOI, e.g.\ \texttt{https://doi.org/10.13039/100000001}. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{funders\_\allowbreak{}counts\_\allowbreak{}by\_\allowbreak{}year}}\label{tab:funders_counts_by_year}
+Yearly output and citations of funded works. \emph{Grain: one row per (funder, year).}
+\tablemeta{$\approx$642\,k rows \enskip\textperiodcentered\enskip 93.5\,MB \enskip\textperiodcentered\enskip PK: \texttt{funder\_\allowbreak{}id, year}}
+
+\begin{vartable}
+\texttt{funder\_\allowbreak{}id} & \texttt{text} & 0 & Funder. $\rightarrow$\,\hyperref[tab:funders]{\texttt{funders}} \\
+\texttt{year} & \texttt{integer} & 0 & Calendar year. The \texttt{counts\_by\_year} arrays cover roughly the last decade only, so this is not a full history. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Funded works published in \texttt{year}. \\
+\texttt{oa\_\allowbreak{}works\_\allowbreak{}count} & \texttt{bigint} & 0 & Funded OA works published in \texttt{year}. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Citations received in \texttt{year}. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{funders\_\allowbreak{}roles}}\label{tab:funders_roles}
+The same organisation in its other OpenAlex roles. \emph{Grain: one row per (funder, role).}
+\tablemeta{$\approx$52.7\,k rows \enskip\textperiodcentered\enskip 8.1\,MB \enskip\textperiodcentered\enskip Indexed: \texttt{funder\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{funder\_\allowbreak{}id} & \texttt{text} & 0 & Funder. $\rightarrow$\,\hyperref[tab:funders]{\texttt{funders}} \\
+\texttt{role} & \texttt{text} & 0 & Role of the organisation in this row.\newline{\color{valgray}\textit{Values:} \texttt{funder}, \texttt{institution}, \texttt{publisher}} \\
+\texttt{role\_\allowbreak{}id} & \texttt{text} & 0 & OpenAlex ID of the organisation in that role (an \texttt{I}, \texttt{F} or \texttt{P} ID). Join to the matching entity table. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works associated with the organisation in that role. \\
+\end{vartable}
+
+\section{Authors}\label{ent:authors}
+\needspace{9\baselineskip}
+\subsection{\texttt{authors}}\label{tab:authors}
+Disambiguated author profiles. \emph{Grain: one row per author.}
+\tablemeta{$\approx$114\,m rows \enskip\textperiodcentered\enskip 32.1\,GB \enskip\textperiodcentered\enskip PK: \texttt{id} \enskip\textperiodcentered\enskip Indexed: \texttt{orcid}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Author ID, e.g.\ \texttt{https://openalex.org/A5023888391}. IDs starting \texttt{A5} are post-2023 re-disambiguated profiles. Primary key. \\
+\texttt{orcid} & \texttt{text} & 92 & ORCID URL (\texttt{https://orcid.org/0000-\ldots}), when the profile is linked to one. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & Preferred name of the author. \\
+\texttt{display\_\allowbreak{}name\_\allowbreak{}alternatives} & \texttt{jsonb} & 0 & JSON array of other name forms observed on bylines. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works attributed to the author. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Total citations to the author's works. \\
+\texttt{mean\_\allowbreak{}citedness\_\allowbreak{}2yr} & \texttt{real} & 0 & Two-year mean citedness (from \texttt{summary\_stats}): citations received in the last year by works published in the two preceding years, per work; an impact-factor analogue. \\
+\texttt{h\_\allowbreak{}index} & \texttt{integer} & 0 & $h$-index (from \texttt{summary\_stats}): largest $h$ such that $h$ works have $\ge h$ citations each. \\
+\texttt{i10\_\allowbreak{}index} & \texttt{integer} & 0 & i10-index (from \texttt{summary\_stats}): number of works with $\ge 10$ citations. \\
+\texttt{works\_\allowbreak{}api\_\allowbreak{}url} & \texttt{text} & 0 & Convenience URL of the API query listing the author's works. Not data. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{authors\_\allowbreak{}ids}}\label{tab:authors_ids}
+External identifiers of authors. \emph{Grain: one row per author.}
+\tablemeta{$\approx$114\,m rows \enskip\textperiodcentered\enskip 17.2\,GB \enskip\textperiodcentered\enskip PK: \texttt{author\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{author\_\allowbreak{}id} & \texttt{text} & 0 & Author this row describes. $\rightarrow$\,\hyperref[tab:authors]{\texttt{authors}} \\
+\texttt{openalex} & \texttt{text} & 0 & OpenAlex ID again, as it appears in the \texttt{ids} object (duplicates the parent key). \\
+\texttt{orcid} & \texttt{text} & 93 & ORCID URL. \\
+\texttt{scopus} & \texttt{text} & 100 & Scopus author-profile URL (legacy, sparsely populated). \\
+\texttt{twitter} & \texttt{text} & 100 & Twitter/X handle URL (legacy, sparsely populated). \\
+\texttt{wikipedia} & \texttt{text} & 100 & English Wikipedia URL. \\
+\texttt{mag} & \texttt{bigint} & 100 & Microsoft Academic Graph ID (legacy; present only for records inherited from MAG, pre-2022). \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{authors\_\allowbreak{}counts\_\allowbreak{}by\_\allowbreak{}year}}\label{tab:authors_counts_by_year}
+Yearly output and citations of authors. \emph{Grain: one row per (author, year).}
+\tablemeta{$\approx$312\,m rows \enskip\textperiodcentered\enskip 44.2\,GB \enskip\textperiodcentered\enskip PK: \texttt{author\_\allowbreak{}id, year}}
+
+\begin{vartable}
+\texttt{author\_\allowbreak{}id} & \texttt{text} & 0 & Author. $\rightarrow$\,\hyperref[tab:authors]{\texttt{authors}} \\
+\texttt{year} & \texttt{integer} & 0 & Calendar year. The \texttt{counts\_by\_year} arrays cover roughly the last decade only, so this is not a full history. \\
+\texttt{works\_\allowbreak{}count} & \texttt{bigint} & 0 & Works published in \texttt{year}. \\
+\texttt{oa\_\allowbreak{}works\_\allowbreak{}count} & \texttt{bigint} & 0 & OA works published in \texttt{year}. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Citations received in \texttt{year}. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{authors\_\allowbreak{}last\_\allowbreak{}known\_\allowbreak{}institutions}}\label{tab:authors_last_known_institutions}
+Institution(s) of the author's most recent work. \emph{Grain: one row per (author, institution).}
+\tablemeta{$\approx$61.2\,m rows \enskip\textperiodcentered\enskip 8.7\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{author\_\allowbreak{}id}, \texttt{institution\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{author\_\allowbreak{}id} & \texttt{text} & 0 & Author. $\rightarrow$\,\hyperref[tab:authors]{\texttt{authors}} \\
+\texttt{institution\_\allowbreak{}id} & \texttt{text} & 0 & Institution on the author's most recent work (several if the latest byline lists several). $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{authors\_\allowbreak{}affiliations}}\label{tab:authors_affiliations}
+All institutions an author has been affiliated with, and when. \emph{Grain: one row per (author, institution).}
+\tablemeta{$\approx$140\,m rows \enskip\textperiodcentered\enskip 21.3\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{author\_\allowbreak{}id}, \texttt{institution\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{author\_\allowbreak{}id} & \texttt{text} & 0 & Author. $\rightarrow$\,\hyperref[tab:authors]{\texttt{authors}} \\
+\texttt{institution\_\allowbreak{}id} & \texttt{text} & 0 & Institution the author has been affiliated with. $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\texttt{years} & \texttt{jsonb} & 0 & JSON array of integer years in which the author published with that affiliation, e.g.\ \texttt{[2021, 2019, 2018]}. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{authors\_\allowbreak{}topics}}\label{tab:authors_topics}
+Topics an author publishes in. \emph{Grain: one row per (author, topic).}
+\tablemeta{$\approx$374\,m rows \enskip\textperiodcentered\enskip 46.5\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{author\_\allowbreak{}id}, \texttt{topic\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{author\_\allowbreak{}id} & \texttt{text} & 0 & Author. $\rightarrow$\,\hyperref[tab:authors]{\texttt{authors}} \\
+\texttt{topic\_\allowbreak{}id} & \texttt{text} & 0 & Topic. $\rightarrow$\,\hyperref[tab:topics]{\texttt{topics}} \\
+\texttt{count} & \texttt{integer} & 0 & Number of the author's works classified in the topic. \\
+\texttt{score} & \texttt{real} & 100 & Topic weight for the author (the \texttt{value}/\texttt{score} reported by OpenAlex; share-like). \\
+\end{vartable}
+
+\section{Awards}\label{ent:awards}
+\needspace{9\baselineskip}
+\subsection{\texttt{awards}}\label{tab:awards}
+Individual grants/awards (walden format; replaces the old works.grants array). \emph{Grain: one row per award.}
+\tablemeta{$\approx$12.2\,m rows \enskip\textperiodcentered\enskip 7.9\,GB \enskip\textperiodcentered\enskip PK: \texttt{id} \enskip\textperiodcentered\enskip Indexed: \texttt{funder\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Award ID, e.g.\ \texttt{https://openalex.org/G1346583}. Primary key. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 57 & Title of the funded project. \\
+\texttt{description} & \texttt{text} & 73 & Abstract or project narrative. \\
+\texttt{funder\_\allowbreak{}award\_\allowbreak{}id} & \texttt{text} & 0 & Grant number as assigned by the funder (e.g.\ an NIH project number). Not unique across funders. \\
+\texttt{amount} & \texttt{double precision} & 66 & Awarded amount, in \texttt{currency}. \\
+\texttt{currency} & \texttt{text} & 56 & ISO 4217 currency of \texttt{amount}.\newline{\color{valgray}\textit{Values:} \texttt{USD}, \texttt{JPY}, \texttt{CAD}, \texttt{EUR}, \texttt{GBP}, \texttt{BRL}, \texttt{CHF}, \texttt{SEK}, \texttt{CLP}, \texttt{PLN}, \texttt{CZK}, \texttt{AUD}, \texttt{DKK}} \\
+\texttt{funder\_\allowbreak{}id} & \texttt{text} & 0 & Funder that made the award. $\rightarrow$\,\hyperref[tab:funders]{\texttt{funders}} \\
+\texttt{funder\_\allowbreak{}display\_\allowbreak{}name} & \texttt{text} & 0 & Name of the funder (denormalised). \\
+\texttt{funder\_\allowbreak{}ror\_\allowbreak{}id} & \texttt{text} & 10 & ROR ID URL of the funder (denormalised). \\
+\texttt{funder\_\allowbreak{}doi} & \texttt{text} & 0 & Funder Registry DOI of the funder, without \texttt{https://doi.org/} prefix. \\
+\texttt{funding\_\allowbreak{}type} & \texttt{text} & 56 & Kind of award (36 values; most frequent shown).\newline{\color{valgray}\textit{Values:} \texttt{research}, \texttt{grant}, \texttt{fellowship}, \texttt{training}, \texttt{cooperative\_agreement}, \texttt{career\_development}, \texttt{intramural}, \texttt{program}, \texttt{contract}, \texttt{conference}, \texttt{studentship}, \texttt{infrastructure}, \texttt{collaborative\_r\&d}, \texttt{publication}, \texttt{commercial}, \ldots} \\
+\texttt{funder\_\allowbreak{}scheme} & \texttt{text} & 59 & Funder's own programme or mechanism code (e.g.\ NIH activity code \texttt{R01}, \texttt{F31}). \\
+\texttt{provenance} & \texttt{text} & 0 & Data source the award record was harvested from (36 values; most frequent shown).\newline{\color{valgray}\textit{Values:} \texttt{crossref\_work.grants}, \texttt{nih\_exporter}, \texttt{kaken}, \texttt{nsf\_award\_search}, \texttt{nserc\_open\_data}, \texttt{usaspending}, \texttt{gateway\_to\_research}, \texttt{sshrc\_opendata}, \texttt{gepris}, \texttt{fapesp\_bv}, \texttt{snsf}, \texttt{cihr\_opendata}, \texttt{cordis}, \texttt{anid\_github}, \texttt{foerderkatalog}, \texttt{gates\_foundation}, \texttt{ncn\_ranking\_lists}, \texttt{bdns\_aei}, \texttt{isvavai\_cep}, \texttt{anr\_opendata}, \ldots} \\
+\texttt{start\_\allowbreak{}date} & \texttt{date} & 61 & Award start date. \\
+\texttt{end\_\allowbreak{}date} & \texttt{date} & 63 & Award end date. \\
+\texttt{start\_\allowbreak{}year} & \texttt{integer} & 61 & Year of \texttt{start\_date}. \\
+\texttt{end\_\allowbreak{}year} & \texttt{integer} & 63 & Year of \texttt{end\_date}. \\
+\texttt{landing\_\allowbreak{}page\_\allowbreak{}url} & \texttt{text} & 57 & Page describing the award at the funder or registry. \\
+\texttt{doi} & \texttt{text} & $>$99 & DOI of the award itself (Crossref grant DOIs), where one exists. \\
+\texttt{works\_\allowbreak{}api\_\allowbreak{}url} & \texttt{text} & 0 & Convenience URL of the API query listing the award's works. Not data. \\
+\texttt{funded\_\allowbreak{}outputs\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of works linked to the award. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{awards\_\allowbreak{}investigators}}\label{tab:awards_investigators}
+People named on an award. \emph{Grain: one row per (award, investigator).}
+\tablemeta{$\approx$4.7\,m rows \enskip\textperiodcentered\enskip 816\,MB \enskip\textperiodcentered\enskip Indexed: \texttt{award\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{award\_\allowbreak{}id} & \texttt{text} & 0 & Award. $\rightarrow$\,\hyperref[tab:awards]{\texttt{awards}} \\
+\texttt{role} & \texttt{text} & 0 & \texttt{lead} = principal investigator, \texttt{co\_lead} = co-PI, \texttt{investigator} = other named person.\newline{\color{valgray}\textit{Values:} \texttt{lead}, \texttt{investigator}} \\
+\texttt{given\_\allowbreak{}name} & \texttt{text} & 9 & Given name(s), as reported by the funder (often upper case). \\
+\texttt{family\_\allowbreak{}name} & \texttt{text} & 5 & Family name, as reported by the funder. \\
+\texttt{orcid} & \texttt{text} & 99 & ORCID of the investigator, if reported. Not linked to \texttt{authors}. \\
+\texttt{affiliation\_\allowbreak{}name} & \texttt{text} & 2 & Affiliation as free text (not linked to \texttt{institutions}). \\
+\texttt{affiliation\_\allowbreak{}country} & \texttt{text} & 10 & Affiliation country as free text. \\
+\end{vartable}
+
+\section{Works}\label{ent:works}
+\needspace{9\baselineskip}
+\subsection{\texttt{works}}\label{tab:works}
+Scholarly documents: articles, books, datasets, theses, preprints, ... \emph{Grain: one row per work.}
+\tablemeta{$\approx$494\,m rows \enskip\textperiodcentered\enskip 604\,GB \enskip\textperiodcentered\enskip PK: \texttt{id} \enskip\textperiodcentered\enskip Indexed: \texttt{doi}, \texttt{publication\_\allowbreak{}year}, \texttt{type}, \texttt{primary\_\allowbreak{}topic\_\allowbreak{}id}, \texttt{primary\_\allowbreak{}location\_\allowbreak{}source\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{id} & \texttt{text} & 0 & Work ID, e.g.\ \texttt{https://openalex.org/W2741809807}. Primary key. \\
+\texttt{doi} & \texttt{text} & 39 & DOI as a URL (\texttt{https://doi.org/10.\ldots}), lower-cased. Indexed. \\
+\texttt{title} & \texttt{text} & 2 & Title of the work. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 2 & Same as \texttt{title} (kept for API symmetry). \\
+\texttt{publication\_\allowbreak{}year} & \texttt{integer} & 5 & Year of publication (earliest known). Indexed. \\
+\texttt{publication\_\allowbreak{}date} & \texttt{date} & 5 & Full date of publication (earliest known); day/month default to 01 when unknown. \\
+\texttt{language} & \texttt{text} & 4 & ISO 639-1 language code detected from title and abstract.\newline{\color{valgray}\textit{Values:} \texttt{en}, \texttt{de}, \texttt{es}, \texttt{fr}, \texttt{ja}, \texttt{pt}, \texttt{zh}, \texttt{ru}, \texttt{it}, \texttt{id}, \texttt{ko}, \texttt{pl}, \texttt{nl}, \texttt{sv}, \texttt{uk}, \texttt{cs}, \texttt{ca}, \texttt{tr}, \texttt{ar}, \texttt{fi}, \ldots} \\
+\texttt{type} & \texttt{text} & 0 & Work type (Crossref-derived vocabulary).\newline{\color{valgray}\textit{Values:} \texttt{article}, \texttt{other}, \texttt{dataset}, \texttt{book-chapter}, \texttt{dissertation}, \texttt{preprint}, \texttt{book}, \texttt{review}, \texttt{paratext}, \texttt{report}, \texttt{libguides}, \texttt{letter}, \texttt{reference-entry}, \texttt{peer-review}, \texttt{editorial}, \texttt{standard}, \texttt{erratum}, \texttt{supplementary-materials}, \texttt{retraction}} \\
+\texttt{countries\_\allowbreak{}distinct\_\allowbreak{}count} & \texttt{integer} & 0 & Number of distinct countries among the authors' affiliations. \\
+\texttt{institutions\_\allowbreak{}distinct\_\allowbreak{}count} & \texttt{integer} & 0 & Number of distinct institutions among the authors' affiliations. \\
+\texttt{authors\_\allowbreak{}count} & \texttt{integer} & 0 & Number of authorships on the byline. \\
+\texttt{locations\_\allowbreak{}count} & \texttt{integer} & 0 & Number of locations (rows in \texttt{works\_locations}). \\
+\texttt{referenced\_\allowbreak{}works\_\allowbreak{}count} & \texttt{integer} & 0 & Number of references resolved to OpenAlex works (rows in \texttt{works\_referenced\_works}). \\
+\texttt{fwci} & \texttt{double precision} & 42 & Field-Weighted Citation Impact: citations divided by the expected citations of works with the same subfield, type and publication year (1 = world average). \\
+\texttt{has\_\allowbreak{}fulltext} & \texttt{boolean} & 0 & True if OpenAlex has full text (used for search). \\
+\texttt{has\_\allowbreak{}content} & \texttt{jsonb} & 0 & JSON object of booleans saying which full-text renditions OpenAlex holds, e.g.\ \texttt{\{\"pdf\": false, \"grobid\_xml\": false\}}. \\
+\texttt{is\_\allowbreak{}retracted} & \texttt{boolean} & $<$1 & True if the work has been retracted (Retraction Watch). \\
+\texttt{is\_\allowbreak{}paratext} & \texttt{boolean} & 0 & True for front matter, tables of contents, covers and similar non-scholarly content. \\
+\texttt{is\_\allowbreak{}xpac} & \texttt{boolean} & 0 & True for works in the expanded-coverage ``xpac'' set added with the walden release (mostly repository and DataCite records); excluded by default in the API. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Number of citing works in OpenAlex. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}percentile\_\allowbreak{}year\_\allowbreak{}min} & \texttt{integer} & 81 & Lower bound of the work's citation percentile among works of the same publication year (ties make it an interval). \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}percentile\_\allowbreak{}year\_\allowbreak{}max} & \texttt{integer} & 81 & Upper bound of that percentile. \\
+\texttt{citation\_\allowbreak{}normalized\_\allowbreak{}percentile} & \texttt{double precision} & 41 & Citation percentile normalised by subfield, type and year, in $[0,1]$. \\
+\texttt{is\_\allowbreak{}in\_\allowbreak{}top\_\allowbreak{}1\_\allowbreak{}percent} & \texttt{boolean} & 41 & True if \texttt{citation\_normalized\_percentile} $\ge 0.99$. \\
+\texttt{is\_\allowbreak{}in\_\allowbreak{}top\_\allowbreak{}10\_\allowbreak{}percent} & \texttt{boolean} & 41 & True if \texttt{citation\_normalized\_percentile} $\ge 0.90$. \\
+\texttt{primary\_\allowbreak{}topic\_\allowbreak{}id} & \texttt{text} & 21 & Highest-scoring topic (equals the \texttt{works\_topics} row with \texttt{is\_primary}). Indexed. $\rightarrow$\,\hyperref[tab:topics]{\texttt{topics}} \\
+\texttt{primary\_\allowbreak{}location\_\allowbreak{}source\_\allowbreak{}id} & \texttt{text} & 17 & Source of the primary location, i.e.\ the journal/venue of record. Indexed. $\rightarrow$\,\hyperref[tab:sources]{\texttt{sources}} \\
+\texttt{indexed\_\allowbreak{}in} & \texttt{jsonb} & 0 & JSON array of the bibliographic databases the work appears in (\texttt{arxiv}, \texttt{crossref}, \texttt{datacite}, \texttt{doaj}, \texttt{pubmed}). \\
+\texttt{apc\_\allowbreak{}list} & \texttt{jsonb} & 90 & JSON object \texttt{\{value, currency, value\_usd\}}: the venue's list APC at publication. \\
+\texttt{apc\_\allowbreak{}paid} & \texttt{jsonb} & 98 & JSON object \texttt{\{value, currency, value\_usd\}}: APC actually paid (list price, or OpenAPC data when available). \\
+\texttt{abstract\_\allowbreak{}inverted\_\allowbreak{}index} & \texttt{jsonb} & 48 & JSON object mapping each word of the abstract to the list of its 0-based positions, e.g.\ \texttt{\{\"We\": [0], \"show\": [1]\}}. Rebuild the abstract by sorting words by position. \\
+\texttt{updated\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When OpenAlex last changed this record. \\
+\texttt{created\_\allowbreak{}date} & \texttt{timestamptz} & 0 & When the record was first created in OpenAlex. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}ids}}\label{tab:works_ids}
+External identifiers of works. \emph{Grain: one row per work.}
+\tablemeta{$\approx$493\,m rows \enskip\textperiodcentered\enskip 92.1\,GB \enskip\textperiodcentered\enskip PK: \texttt{work\_\allowbreak{}id} \enskip\textperiodcentered\enskip Indexed: \texttt{pmid}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work this row describes. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{openalex} & \texttt{text} & 0 & OpenAlex ID again, as it appears in the \texttt{ids} object (duplicates the parent key). \\
+\texttt{doi} & \texttt{text} & 42 & DOI URL (duplicates \texttt{works.doi}). \\
+\texttt{mag} & \texttt{bigint} & 61 & Microsoft Academic Graph ID (legacy; present only for records inherited from MAG, pre-2022). \\
+\texttt{pmid} & \texttt{text} & 92 & PubMed ID as URL (\texttt{https://pubmed.ncbi.nlm.nih.gov/\ldots}). Indexed. \\
+\texttt{pmcid} & \texttt{text} & 100 & PubMed Central ID as URL. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}locations}}\label{tab:works_locations}
+Every place a work is hosted (publisher site, repository copies, ...). \emph{Grain: one row per (work, location).}
+\tablemeta{$\approx$629\,m rows \enskip\textperiodcentered\enskip 162\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}, \texttt{source\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{location\_\allowbreak{}position} & \texttt{integer} & 0 & 0-based position of the location in the work's \texttt{locations} array. \\
+\texttt{is\_\allowbreak{}primary} & \texttt{boolean} & 0 & True for the location of record (\texttt{primary\_location}); normally one per work. \\
+\texttt{is\_\allowbreak{}best\_\allowbreak{}oa} & \texttt{boolean} & 0 & True for the best open-access copy (\texttt{best\_oa\_location}). \\
+\texttt{source\_\allowbreak{}id} & \texttt{text} & 15 & Source hosting this copy (NULL for unresolved web locations). $\rightarrow$\,\hyperref[tab:sources]{\texttt{sources}} \\
+\texttt{landing\_\allowbreak{}page\_\allowbreak{}url} & \texttt{text} & 4 & URL of the landing page. \\
+\texttt{pdf\_\allowbreak{}url} & \texttt{text} & 89 & Direct URL of a PDF, where known. \\
+\texttt{is\_\allowbreak{}oa} & \texttt{boolean} & 0 & True if this copy is free to read. \\
+\texttt{version} & \texttt{text} & 31 & Manuscript version of this copy (NULL if unknown).\newline{\color{valgray}\textit{Values:} \texttt{publishedVersion}, \texttt{submittedVersion}, \texttt{acceptedVersion}} \\
+\texttt{license} & \texttt{text} & 80 & Licence of this copy (NULL if none detected).\newline{\color{valgray}\textit{Values:} \texttt{cc-by}, \texttt{other-oa}, \texttt{public-domain}, \texttt{cc-by-sa}, \texttt{cc-by-nc-nd}, \texttt{cc-by-nc}, \texttt{cc-by-nc-sa}, \texttt{cc-by-nd}, \ldots} \\
+\texttt{license\_\allowbreak{}id} & \texttt{text} & 80 & \texttt{license} as an OpenAlex URL. \\
+\texttt{is\_\allowbreak{}published} & \texttt{boolean} & 31 & True if \texttt{version} is \texttt{publishedVersion}. \\
+\texttt{is\_\allowbreak{}accepted} & \texttt{boolean} & 0 & True if \texttt{version} is accepted or published. \\
+\texttt{raw\_\allowbreak{}source\_\allowbreak{}name} & \texttt{text} & 45 & Venue name as it appears in the upstream record, before matching to a source. \\
+\texttt{provenance} & \texttt{text} & 0 & Upstream feed that contributed the location.\newline{\color{valgray}\textit{Values:} \texttt{repo}, \texttt{crossref}, \texttt{datacite}, \texttt{mag}, \texttt{pubmed}} \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}open\_\allowbreak{}access}}\label{tab:works_open_access}
+Open-access status of the work as a whole. \emph{Grain: one row per work.}
+\tablemeta{$\approx$493\,m rows \enskip\textperiodcentered\enskip 71.9\,GB \enskip\textperiodcentered\enskip PK: \texttt{work\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{is\_\allowbreak{}oa} & \texttt{boolean} & 0 & True if any copy of the work is free to read. \\
+\texttt{oa\_\allowbreak{}status} & \texttt{text} & 0 & Unpaywall-style OA category: \texttt{gold} (in an OA journal), \texttt{diamond} (OA journal, no APC), \texttt{hybrid} (OA with licence in a subscription journal), \texttt{bronze} (free, no licence), \texttt{green} (repository copy only), \texttt{closed}.\newline{\color{valgray}\textit{Values:} \texttt{closed}, \texttt{green}, \texttt{gold}, \texttt{diamond}, \texttt{bronze}, \texttt{hybrid}} \\
+\texttt{oa\_\allowbreak{}url} & \texttt{text} & 56 & URL of the best OA copy. \\
+\texttt{any\_\allowbreak{}repository\_\allowbreak{}has\_\allowbreak{}fulltext} & \texttt{boolean} & 2 & True if a repository holds a full-text copy. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}authorships}}\label{tab:works_authorships}
+Author bylines. \emph{Grain: one row per (work, author).}
+\tablemeta{$\approx$780\,m rows \enskip\textperiodcentered\enskip 130\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}, \texttt{author\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{author\_\allowbreak{}position} & \texttt{text} & 0 & Byline position class. Byline order is not otherwise preserved.\newline{\color{valgray}\textit{Values:} \texttt{middle}, \texttt{first}, \texttt{last}} \\
+\texttt{author\_\allowbreak{}id} & \texttt{text} & 0 & Disambiguated author. $\rightarrow$\,\hyperref[tab:authors]{\texttt{authors}} \\
+\texttt{author\_\allowbreak{}display\_\allowbreak{}name} & \texttt{text} & 0 & Author's preferred name (denormalised from \texttt{authors}). \\
+\texttt{raw\_\allowbreak{}author\_\allowbreak{}name} & \texttt{text} & $<$1 & Name exactly as printed on the byline. \\
+\texttt{is\_\allowbreak{}corresponding} & \texttt{boolean} & 0 & True if flagged as corresponding author (coverage is partial). \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}authorship\_\allowbreak{}institutions}}\label{tab:works_authorship_institutions}
+Institutions attached to each byline. \emph{Grain: one row per (work, author, institution).}
+\tablemeta{$\approx$568\,m rows \enskip\textperiodcentered\enskip 91.4\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}, \texttt{author\_\allowbreak{}id}, \texttt{institution\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{author\_\allowbreak{}id} & \texttt{text} & 0 & Author on that work. $\rightarrow$\,\hyperref[tab:authors]{\texttt{authors}} \\
+\texttt{institution\_\allowbreak{}id} & \texttt{text} & 0 & Institution the author listed on that work. $\rightarrow$\,\hyperref[tab:institutions]{\texttt{institutions}} \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}authorship\_\allowbreak{}countries}}\label{tab:works_authorship_countries}
+Countries attached to each byline. \emph{Grain: one row per (work, author, country).}
+\tablemeta{$\approx$462\,m rows \enskip\textperiodcentered\enskip 59.1\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}, \texttt{author\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{author\_\allowbreak{}id} & \texttt{text} & 0 & Author on that work. $\rightarrow$\,\hyperref[tab:authors]{\texttt{authors}} \\
+\texttt{country\_\allowbreak{}code} & \texttt{text} & 0 & ISO country code of the author's affiliation on that work (also inferred from raw affiliation strings without a matched institution). \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}biblio}}\label{tab:works_biblio}
+Volume/issue/page information. \emph{Grain: one row per work.}
+\tablemeta{$\approx$492\,m rows \enskip\textperiodcentered\enskip 59.6\,GB \enskip\textperiodcentered\enskip PK: \texttt{work\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{volume} & \texttt{text} & 68 & Volume (text: may be non-numeric). \\
+\texttt{issue} & \texttt{text} & 70 & Issue (text). \\
+\texttt{first\_\allowbreak{}page} & \texttt{text} & 61 & First page (text: e.g.\ \texttt{e1234}). \\
+\texttt{last\_\allowbreak{}page} & \texttt{text} & 62 & Last page (text). \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}topics}}\label{tab:works_topics}
+Topic classification of works (up to three topics each). \emph{Grain: one row per (work, topic).}
+\tablemeta{$\approx$1.0\,bn rows \enskip\textperiodcentered\enskip 133\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}, \texttt{topic\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{topic\_\allowbreak{}id} & \texttt{text} & 0 & Topic assigned to the work. $\rightarrow$\,\hyperref[tab:topics]{\texttt{topics}} \\
+\texttt{score} & \texttt{real} & 0 & Model confidence of the assignment, in $[0,1]$. \\
+\texttt{is\_\allowbreak{}primary} & \texttt{boolean} & 0 & True for the primary (highest-scoring) topic; equals \texttt{works.primary\_topic\_id}. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}keywords}}\label{tab:works_keywords}
+Keywords assigned to works. \emph{Grain: one row per (work, keyword).}
+\tablemeta{$\approx$3.0\,bn rows \enskip\textperiodcentered\enskip 377\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}, \texttt{keyword\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{keyword\_\allowbreak{}id} & \texttt{text} & 0 & Keyword assigned to the work. $\rightarrow$\,\hyperref[tab:keywords]{\texttt{keywords}} \\
+\texttt{score} & \texttt{real} & 0 & Relevance score of the keyword, in $[0,1]$. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}concepts}}\label{tab:works_concepts}
+Legacy concept tags of works. \emph{Grain: one row per (work, concept).}
+\tablemeta{$\approx$4.9\,bn rows \enskip\textperiodcentered\enskip 553\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}, \texttt{concept\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{concept\_\allowbreak{}id} & \texttt{text} & 0 & Concept tagged on the work. $\rightarrow$\,\hyperref[tab:concepts]{\texttt{concepts}} \\
+\texttt{score} & \texttt{real} & 0 & Concept classifier score, in $[0,1]$. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}sdgs}}\label{tab:works_sdgs}
+UN Sustainable Development Goal predictions. \emph{Grain: one row per (work, SDG).}
+\tablemeta{$\approx$180\,m rows \enskip\textperiodcentered\enskip 30.6\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{sdg\_\allowbreak{}id} & \texttt{text} & 0 & UN SDG URL, \texttt{https://metadata.un.org/sdg/1} \ldots\ \texttt{/17}. \\
+\texttt{display\_\allowbreak{}name} & \texttt{text} & 0 & SDG name (17 values). \\
+\texttt{score} & \texttt{real} & 0 & Classifier score; OpenAlex reports SDGs with score $> 0.4$. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}mesh}}\label{tab:works_mesh}
+MeSH subject headings (PubMed records only). \emph{Grain: one row per (work, descriptor, qualifier).}
+\tablemeta{$\approx$1.2\,bn rows \enskip\textperiodcentered\enskip 122\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{descriptor\_\allowbreak{}ui} & \texttt{text} & 0 & MeSH descriptor unique ID (e.g.\ \texttt{D006801}). \\
+\texttt{descriptor\_\allowbreak{}name} & \texttt{text} & 0 & MeSH descriptor name (e.g.\ \texttt{Humans}). \\
+\texttt{qualifier\_\allowbreak{}ui} & \texttt{text} & 54 & MeSH qualifier (subheading) ID; NULL when the descriptor is unqualified. \\
+\texttt{qualifier\_\allowbreak{}name} & \texttt{text} & 54 & MeSH qualifier name (e.g.\ \texttt{metabolism}). \\
+\texttt{is\_\allowbreak{}major\_\allowbreak{}topic} & \texttt{boolean} & 0 & True if the heading is a major topic of the article. \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}awards}}\label{tab:works_awards}
+Links between works and the awards that funded them. \emph{Grain: one row per (work, award).}
+\tablemeta{$\approx$60.7\,m rows \enskip\textperiodcentered\enskip 7.6\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}, \texttt{award\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{award\_\allowbreak{}id} & \texttt{text} & 0 & Award acknowledged by the work. Join to \texttt{awards} for funder and grant number. $\rightarrow$\,\hyperref[tab:awards]{\texttt{awards}} \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}referenced\_\allowbreak{}works}}\label{tab:works_referenced_works}
+The citation graph: outgoing references. \emph{Grain: one row per (citing work, cited work).}
+\tablemeta{$\approx$3.0\,bn rows \enskip\textperiodcentered\enskip 339\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}, \texttt{referenced\_\allowbreak{}work\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Citing work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{referenced\_\allowbreak{}work\_\allowbreak{}id} & \texttt{text} & 0 & Cited work. Reverse the join (index on this column) to get citing works. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}related\_\allowbreak{}works}}\label{tab:works_related_works}
+Algorithmically related works. \emph{Grain: one row per (work, related work).}
+\tablemeta{$\approx$2.5\,bn rows \enskip\textperiodcentered\enskip 262\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{related\_\allowbreak{}work\_\allowbreak{}id} & \texttt{text} & 0 & A related work, chosen by OpenAlex from shared concepts and recency. Not a citation link. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\end{vartable}
+
+\needspace{9\baselineskip}
+\subsection{\texttt{works\_\allowbreak{}counts\_\allowbreak{}by\_\allowbreak{}year}}\label{tab:works_counts_by_year}
+Citations received per year. \emph{Grain: one row per (work, year).}
+\tablemeta{$\approx$452\,m rows \enskip\textperiodcentered\enskip 40.5\,GB \enskip\textperiodcentered\enskip Indexed: \texttt{work\_\allowbreak{}id}}
+
+\begin{vartable}
+\texttt{work\_\allowbreak{}id} & \texttt{text} & 0 & Work. $\rightarrow$\,\hyperref[tab:works]{\texttt{works}} \\
+\texttt{year} & \texttt{integer} & 0 & Calendar year. The \texttt{counts\_by\_year} arrays cover roughly the last decade only, so this is not a full history. \\
+\texttt{cited\_\allowbreak{}by\_\allowbreak{}count} & \texttt{bigint} & 0 & Citations received in \texttt{year}. \\
+\end{vartable}
+
